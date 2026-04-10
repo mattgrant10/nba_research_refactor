@@ -1,0 +1,17 @@
+project_name: nba_research_refactor
+
+study:
+  show_plots: true
+  save_plots: true
+  save_reports: true
+  detailed_logging: true
+
+output:
+  logs_dir: output/logs
+  figures_dir: output/figures
+  reports_dir: output/reports
+
+data:
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed

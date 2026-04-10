@@ -1,0 +1,63 @@
+Metadata-Version: 2.4
+Name: nba-research-refactor
+Version: 0.1.0
+Summary: Console-first refactor of the NBA research study workflow.
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: joblib>=1.3.0
+Requires-Dist: matplotlib>=3.7.0
+Requires-Dist: numpy>=1.24.0
+Requires-Dist: openpyxl>=3.1.0
+Requires-Dist: pandas>=2.0.0
+Requires-Dist: pyarrow>=12.0.0
+Requires-Dist: pyyaml>=6.0.0
+Requires-Dist: scikit-learn>=1.3.0
+Requires-Dist: scipy>=1.10.0
+Requires-Dist: seaborn>=0.12.0
+Requires-Dist: tabulate>=0.9.0
+Requires-Dist: tqdm>=4.65.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0.0; extra == "dev"
+
+# NBA Research Refactor
+
+Console-first refactor of the NBA study workflow.
+
+This repository is intended to preserve the feel of the current study output:
+
+- step-by-step console execution
+- structured table printing
+- figures shown throughout the run
+- saved logs, figures, and reports
+
+The implementation goal is different from the current repository:
+
+- smaller modules
+- clear separation between analysis, reporting, and orchestration
+- easier testing
+- easier iteration without changing the live console experience
+
+## Repository Shape
+
+```text
+config/              Runtime configuration
+data/                Raw, interim, and processed datasets
+output/              Logs, figures, and reports
+scripts/             Thin entry-point scripts
+src/study/io/        Loading, paths, schema helpers
+src/study/prep/      Cleaning and feature preparation
+src/study/analysis/  Research analysis modules
+src/study/modeling/  Modeling and forecasting modules
+src/study/backtest/  Backtest logic and metrics
+src/study/reporting/ Console, tables, plots, and report export
+src/study/pipeline/  End-to-end orchestration
+tests/               Test suite
+```
+
+## Intended Design
+
+- `analysis` computes results
+- `reporting` formats and displays results
+- `pipeline` controls step order and artifact flow
+
+The console output is treated as the public interface of the study.

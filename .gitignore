@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Editors
+.DS_Store
+.idea/
+.vscode/
+
+# Data
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Output
+output/logs/*
+!output/logs/.gitkeep
+output/figures/*
+!output/figures/.gitkeep
+output/reports/*
+!output/reports/.gitkeep
+
+# Local config
+.env
+.env.local
