@@ -1,20 +1,13 @@
-# NBA Research Refactor
+# NBA player thresholds and historical snapshots
 
-Console-first refactor of the NBA study workflow.
+A player can generate many threshold rows in one game. A training cutoff therefore needs to be defined on distinct dates. The [snapshot test](tests/test_leakage_adjusted.py) checks that observations from five previous dates survive and every row on the forecast date is excluded.
 
-This repository is intended to preserve the feel of the current study output:
+- [Threshold construction](src/study/analysis/prop_consistency.py)
+- [Chronological comparisons](src/study/analysis/leakage_adjusted.py)
+- [Study runner](scripts/run_study.py)
 
-- step-by-step console execution
-- structured table printing
-- figures shown throughout the run
-- saved logs, figures, and reports
+Run `PYTHONPATH=src python -m pytest tests` from the project root.
 
-The implementation goal is different from the current repository:
-
-- smaller modules
-- clear separation between analysis, reporting, and orchestration
-- easier testing
-- easier iteration without changing the live console experience
 
 ## Repository Shape
 

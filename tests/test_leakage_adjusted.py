@@ -84,11 +84,12 @@ def _sample_clean_df() -> pd.DataFrame:
 
 def test_historical_snapshot_builder_excludes_cutoff_date() -> None:
     threshold_hits = build_threshold_hit_indicators(_sample_clean_df())
-    cutoff = threshold_hits["game_date_only"].sort_values().iloc[5]
+    cutoff = threshold_hits["game_date_only"].drop_duplicates().sort_values().iloc[5]
     snapshot = historical_snapshot_builder(threshold_hits, cutoff)
 
     assert not snapshot.empty
     assert snapshot["game_date_only"].max() < cutoff
+    assert snapshot["game_date_only"].nunique() == 5
 
 
 def test_build_leakage_adjusted_outputs_returns_practical_views() -> None:
